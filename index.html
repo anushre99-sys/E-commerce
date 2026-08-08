@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone Product Card & CSS Priority Demo</title>
+    
+    <!-- Custom Google Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- LINKING EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- INTERNAL CSS (Priority Level 2: Overrides External CSS) -->
+    <style>
+        /* Internal rule overrides the External color (#007185) to Purple (#563d7c) */
+        .priority-rule-target {
+            color: #563d7c;
+            border-left-color: #563d7c;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Cart Alert Notification Container -->
+    <div id="cartNotification" class="cart-notification">
+        ✓ Added to your Amazon Cart!
+    </div>
+
+    <div class="showcase-wrapper">
+        
+        <!-- 1. Amazon Clone Product Card -->
+        <div class="amazon-card">
+            <div class="card-image-box">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60" alt="Smartwatch">
+            </div>
+            <div class="card-body">
+                <h3 class="product-title">Exquisite Smart Watch for Men Women, Fitness Tracker with Heart Rate Monitor, Touch Screen IP68 Waterproof Watch</h3>
+                
+                <div class="product-rating">
+                    <span class="stars">★★★★☆</span>
+                    <span>4,289</span>
+                </div>
+
+                <div class="product-price">
+                    <span class="currency-symbol">$</span>
+                    <span class="price-whole">49</span>
+                    <span class="price-fraction">99</span>
+                    <span class="list-price">$79.99</span>
+                </div>
+
+                <div class="delivery-info">
+                    FREE delivery <span>Tomorrow, Aug 9</span>
+                </div>
+
+                <!-- Button wired up via JavaScript -->
+                <button id="addToCartBtn" class="amazon-cart-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 2. CSS Priority Demonstration Card -->
+        <div class="amazon-card" style="padding: 20px; justify-content: space-between;">
+            <div>
+                <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 8px;">CSS Priority Demonstration</h3>
+                <p style="font-size: 12px; color: #565959; margin-bottom: 12px; line-height: 1.4;">
+                    This element dynamically showcases how stylesheet priority rules handle specificity:
+                </p>
+
+                <!-- INLINE CSS (Priority Level 1: Overrides both Internal and External) -->
+                <div class="priority-rule-target" style="color: #b12704; border-left-color: #b12704;">
+                    <strong>Active Color: Amazon Red (#b12704)</strong><br>
+                    Reason: <em>Inline CSS</em> wins over Internal &amp; External sheets!
+                </div>
+            </div>
+
+            <div style="font-size: 11px; background: #fafafa; border: 1px solid #d5d9d9; padding: 10px; border-radius: 4px; line-height: 1.4;">
+                <strong>Cascade Priority Order:</strong><br>
+                1. <strong>Inline CSS</strong> (Highest Priority)<br>
+                2. <strong>Internal CSS</strong> (&lt;style&gt; block)<br>
+                3. <strong>External CSS</strong> (Lowest Priority)
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LINKING JAVASCRIPT FILE AT THE END -->
+    <script src="script.js"></script>
+</body>
+</html>
